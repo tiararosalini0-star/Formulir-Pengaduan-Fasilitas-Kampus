@@ -1,127 +1,315 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Formulir Pengaduan Fasilitas Kampus</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaporKampus - Sistem Pengaduan Fasilitas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <!-- Header sticky: tetap di atas saat di-scroll -->
-  <header class="kepala">
-    <div class="kepala-isi">
-      <h1>Formulir Pengaduan Fasilitas Kampus</h1>
-      <p>Pelaporan kerusakan sarana &amp; prasarana kampus</p>
-    </div>
-  </header>
 
-  <main class="halaman">
-    <!-- HTML: Tabel Status Perbaikan -->
-    <section aria-labelledby="judul-status">
-      <h2 id="judul-status">Status Perbaikan Laporan</h2>
-      <div class="tabel-bungkus">
-        <table>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Lokasi</th>
-              <th>Kerusakan</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Gedung A</td>
-              <td>AC</td>
-              <td><span class="status proses">Dalam Proses</span></td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>Lab Komputer</td>
-              <td>Proyektor</td>
-              <td><span class="status selesai">Selesai</span></td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>Kantin</td>
-              <td>Meja</td>
-              <td><span class="status menunggu">Menunggu</span></td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>Gedung C</td>
-              <td>Kursi</td>
-              <td><span class="status proses">Dalam Proses</span></td>
-            </tr>
-              <tr>
-              <td>5</td>
-              <td>Gedung C</td>
-              <td>Lampu</td>
-              <td><span class="status selesai">Selesai</span></td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>Gedung A</td>
-              <td>Papan Tulis</td>
-              <td><span class="status proses">Dalam Proses</span></td>
-            </tr>
-          <tr>
-              <td>7</td>
-              <td>Gedung D</td>
-              <td>PC</td>
-              <td><span class="status menunggu">Menunggu</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <!-- ==================== HALAMAN AUTENTIKASI (SIGN IN & SIGN UP) ==================== -->
+    <section id="auth-page" class="auth-container">
+        <div class="auth-wrapper">
+            <!-- Panel Kiri Info Kampus (Tampil proporsional di Desktop) -->
+            <div class="auth-banner">
+                <div class="banner-top">
+                    <div class="logo-badge">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </div>
+                    <h1>LaporKampus</h1>
+                    <p class="banner-desc">Portal terpadu pelaporan, pemantauan, dan pemeliharaan sarana prasarana kampus secara real-time.</p>
+                </div>
+                <div class="banner-features">
+                    <div class="bf-item">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <div>
+                            <strong>Akses Mahasiswa/i</strong>
+                            <span>Laporkan kerusakan fasilitas ruang kelas & pantau progres perbaikan.</span>
+                        </div>
+                    </div>
+                    <div class="bf-item">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <div>
+                            <strong>Akses Staff</strong>
+                            <span>Kelola tiket pengaduan masuk dan perbarui status penanganan.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-      <!-- Ganti href dengan alamat SOP kampus yang sebenarnya -->
-      <p class="tautan-sop">
-        <a href="https://www.binus.ac.id" target="_blank" rel="noopener">Standar Operasional Kampus &#8599;</a>
-      </p>
+            <!-- Panel Kanan Form Sign In / Sign Up -->
+            <div class="auth-card">
+                <!-- Switcher Sign In / Sign Up -->
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" id="tab-signin" onclick="switchAuthMode('signin')">Sign In</button>
+                    <button type="button" class="auth-tab" id="tab-signup" onclick="switchAuthMode('signup')">Sign Up</button>
+                </div>
+
+                <!-- Pilihan Role -->
+                <div class="role-selector">
+                    <button type="button" class="role-btn active" id="btn-role-mahasiswa" onclick="selectRole('mahasiswa')">
+                        <i class="fa-solid fa-user-graduate"></i> Mahasiswa/i
+                    </button>
+                    <button type="button" class="role-btn" id="btn-role-dosen" onclick="selectRole('dosen')">
+                        <i class="fa-solid fa-chalkboard-user"></i> Dosen
+                    </button>
+                    <button type="button" class="role-btn" id="btn-role-staff" onclick="selectRole('staff')">
+                        <i class="fa-solid fa-user-gear"></i> Staff   
+                </div>
+
+                <input type="hidden" id="selected-role" value="mahasiswa">
+
+                <!-- FORM SIGN IN -->
+                <form id="signin-form">
+                    <div class="form-group">
+                        <label id="signin-id-label" for="signin-id">NIM Mahasiswa</label>
+                        <input type="text" id="signin-id" placeholder="Masukkan NIM Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signin-password">Kata Sandi</label>
+                        <input type="password" id="signin-password" placeholder="Masukkan kata sandi" required>
+                    </div>
+
+                    <div class="demo-hint" id="signin-hint">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Akun Demo Mahasiswa: NIM <b>2602110045</b> | Sandi: <b>123456</b> (atau daftar akun baru di tab Sign Up).</span>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">
+                        Sign In <i class="fa-solid fa-right-to-bracket"></i>
+                    </button>
+                </form>
+
+                <!-- FORM SIGN UP -->
+                <form id="signup-form" class="hidden">
+                    <div class="form-group">
+                        <label id="signup-id-label" for="signup-id">NIM Mahasiswa</label>
+                        <input type="text" id="signup-id" placeholder="Contoh: 2602123456" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-name">Nama Lengkap</label>
+                        <input type="text" id="signup-name" placeholder="Masukkan nama lengkap" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-email">Email Kampus</label>
+                        <input type="email" id="signup-email" placeholder="nama@binus.ac.id" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-password">Buat Kata Sandi</label>
+                        <input type="password" id="signup-password" placeholder="Minimal 6 karakter" minlength="4" required>
+                    </div>
+
+                    <button type="submit" class="btn-orange btn-block">
+                        Daftar Akun <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
     </section>
 
-    <!-- Form Pengaduan -->
-    <section class="kartu-form" aria-labelledby="judul-form">
-      <h2 id="judul-form">Form Pengaduan</h2>
+    <!-- ==================== DASHBOARD UTAMA ==================== -->
+    <div id="app-layout" class="app-wrapper hidden">
+        
+        <!-- Sidebar (Desktop) & Header (Mobile) -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-building-shield"></i>
+                    <span>LaporKampus</span>
+                </div>
 
-      <form id="form-pengaduan" novalidate>
-        <div class="bidang">
-          <label for="lokasi">Lokasi</label>
-          <input type="text" id="lokasi" name="lokasi" placeholder="Contoh: Ruang 401, Gedung B" required>
-        </div>
+                <!-- Kartu Info Role -->
+                <div class="role-card">
+                    <div class="role-card-header">
+                        <span><i class="fa-regular fa-id-badge"></i> Role</span>
+                        <span class="badge-orange" id="display-role-badge">MAHASISWA/I</span>
+                    </div>
+                    <h3 id="display-user-name">Nama Pengguna</h3>
+                    <p id="display-user-id">ID: -</p>
+                    <p class="campus-tag">Campus Facility Portal</p>
+                </div>
 
-        <div class="bidang">
-          <label for="keparahan">Tingkat Keparahan</label>
-          <select id="keparahan" name="keparahan">
-            <option value="ringan">Ringan</option>
-            <option value="sedang" selected>Sedang</option>
-            <option value="berat">Berat</option>
-          </select>
-        </div>
+                <!-- Navigasi Menu -->
+                <nav class="nav-menu" id="sidebar-nav"></nav>
+            </div>
 
-        <div class="bidang">
-          <label for="deskripsi">Deskripsi</label>
-          <textarea id="deskripsi" name="deskripsi" rows="3" placeholder="Jelaskan kerusakan yang terjadi"></textarea>
-          <p id="penghitung" class="penghitung" aria-live="polite">0 karakter · minimal 20</p>
-        </div>
+            <div class="sidebar-bottom">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i> Keluar (Sign Out)
+                </button>
+            </div>
+        </aside>
 
-        <button type="submit" class="tombol">Kirim Laporan</button>
-      </form>
-    </section>
-  </main>
+        <!-- Konten Utama -->
+        <main class="main-content">
+            <div class="main-container">
+                <header class="topbar">
+                    <div>
+                        <h2 id="page-title">Formulir Pengaduan Fasilitas</h2>
+                        <p id="page-subtitle" class="subtitle">Laporkan kerusakan sarana & prasarana kampus dengan cepat</p>
+                    </div>
+                    <button onclick="logout()" class="btn-logout-mobile" title="Keluar">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </header>
 
-  <!-- Popup notifikasi -->
-  <div id="popup" class="popup-latar" hidden>
-    <div class="popup-kotak" role="dialog" aria-modal="true" aria-labelledby="popup-judul" aria-describedby="popup-pesan">
-      <div class="popup-ikon" id="popup-ikon" aria-hidden="true"></div>
-      <h3 id="popup-judul"></h3>
-      <p id="popup-pesan"></p>
-      <button type="button" class="tombol" id="popup-tutup">Oke</button>
+                <!-- VIEW 1: FORMULIR PENGADUAN (MAHASISWA) -->
+                <section id="view-form-pengaduan" class="content-grid hidden">
+                    <div class="card form-section">
+                        <div class="card-header-line">
+                            <h3>Buat Laporan Baru</h3>
+                        </div>
+                        <form id="complaint-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="lokasi-gedung">Area Kampus</label>
+                                    <select id="lokasi-gedung" required>
+                                        <option value="">-- Pilih Lantai--</option>
+                                        <option value="Lantai G">Lantai G</option>
+                                        <option value="Lantai L">Lantai L</option>
+                                        <option value="Lantai 1">Lantai 1</option>
+                                        <option value="Lantai 2">Lantai 2</option>
+                                        <option value="Lantai 6">Lantai 6</option>
+                                        <option value="Lantai 7">Lantai 7</option>
+                                        <option value="Lantai 8">Lantai 8</option>
+                                        <option value="Lantai 9 (Area Khusus Dosen)">Lantai 9 (Area Khusus Dosen)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nomor-ruangan">Nomor Ruangan / Titik Spesifik</label>
+                                    <input type="text" id="nomor-ruangan" placeholder="Contoh: Ruang B-302 / Toilet Lt.2" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="kategori-fasilitas">Kategori Fasilitas</label>
+                                    <select id="kategori-fasilitas" required>
+                                        <option value="">-- Pilih Kategori --</option>
+                                        <option value="AC / Pendingin Ruangan">AC / Pendingin Ruangan</option>
+                                        <option value="Lift">Lift</option>
+                                        <option value="Proyektor & Audio">Proyektor & Audio</option>
+                                        <option value="Jaringan Wi-Fi / Internet">Jaringan Wi-Fi / Internet</option>
+                                        <option value="Meja, Kursi & Papan Tulis">Meja, Kursi & Papan Tulis</option>
+                                        <option value="Kelistrikan & Lampu">Kelistrikan & Lampu</option>
+                                        <option value="Sanitasi & Kebersihan">Sanitasi & Kebersihan</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tingkat-urgensi">Tingkat Urgensi</label>
+                                    <select id="tingkat-urgensi" required>
+                                        <option value="Rendah">Rendah (Tidak mengganggu kelas)</option>
+                                        <option value="Sedang" selected>Sedang (Perlu segera diperbaiki)</option>
+                                        <option value="Tinggi">Tinggi (Darurat / Mengganggu perkuliahan)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="deskripsi-masalah">Deskripsi Kerusakan</label>
+                                <textarea id="deskripsi-masalah" rows="4" placeholder="Jelaskan detail kerusakan fasilitas secara jelas..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="foto-bukti">Unggah Foto Bukti (Opsional)</label>
+                                <input type="file" id="foto-bukti" accept="image/*" class="file-input">
+                            </div>
+
+                            <button type="submit" class="btn-orange">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Pengaduan
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Panel Kanan Oren -->
+                    <div class="orange-panel">
+                        <h3>Panduan Pelaporan</h3>
+                        <div class="guide-item">
+                            <div class="guide-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h4>1. Spesifik Lokasi</h4>
+                                <p>Cantumkan nama gedung dan nomor ruang dengan tepat agar teknisi mudah menemukan titik kerusakan.</p>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon"><i class="fa-solid fa-camera"></i></div>
+                            <div>
+                                <h4>2. Lampirkan Bukti</h4>
+                                <p>Foto kondisi kerusakan sangat membantu staff menentukan peralatan perbaikan yang dibutuhkan.</p>
+                            </div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <div>
+                                <h4>3. Pantau Status</h4>
+                                <p>Cek tab <b>Riwayat Laporan Saya</b> untuk melihat progres penanganan dari staff kampus.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: RIWAYAT LAPORAN MAHASISWA -->
+                <section id="view-riwayat-mahasiswa" class="hidden">
+                    <div class="card">
+                        <div class="card-header-line">
+                            <h3>Riwayat Pengaduan Saya</h3>
+                        </div>
+                        <div id="mahasiswa-list-container" class="complaint-list"></div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: DASHBOARD STAFF PENJAGA PENGADUAN -->
+                <section id="view-staff-dashboard" class="hidden">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-folder-open"></i></div>
+                            <div>
+                                <p>Total Laporan</p>
+                                <h3 id="stat-total">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-hourglass-half"></i></div>
+                            <div>
+                                <p>Menunggu / Diproses</p>
+                                <h3 id="stat-proses">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <p>Selesai Diperbaiki</p>
+                                <h3 id="stat-selesai">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="staff-header">
+                            <h3>Daftar Pengaduan Masuk</h3>
+                            <select id="filter-status" onchange="renderStaffComplaints()">
+                                <option value="Semua">Semua Status</option>
+                                <option value="Menunggu">Menunggu</option>
+                                <option value="Diproses">Diproses</option>
+                                <option value="Selesai">Selesai</option>
+                            </select>
+                        </div>
+                        <div id="staff-list-container" class="complaint-list"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
     </div>
-  </div>
 
-  <script src="script.js"></script>
+    <!-- Notifikasi Toast -->
+    <div id="toast" class="toast hidden">Pesan notifikasi</div>
+
+    <script src="script.js"></script>
 </body>
 </html>
